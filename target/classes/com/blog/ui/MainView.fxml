@@ -39,12 +39,31 @@
                     <Region HBox.hgrow="ALWAYS" />
                     <Label text="Sort By:" />
                     <ComboBox fx:id="sortComboBox" onAction="#handleSort" />
+                    <Label text="Filter:" />
+                    <ComboBox fx:id="filterComboBox" promptText="Select Tag/Author" onAction="#handleFilter" />
                 </HBox>
-                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
-                    <content>
-                        <VBox fx:id="postContainer" spacing="15.0" style="-fx-background-color: transparent;" />
-                    </content>
-                </ScrollPane>
+                <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS">
+                    <items>
+                        <ScrollPane fitToWidth="true">
+                            <content>
+                                <VBox fx:id="postContainer" spacing="15.0" style="-fx-background-color: transparent;" />
+                            </content>
+                        </ScrollPane>
+                        <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #1e1e1e;">
+                            <children>
+                                <Label text="Comments" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+                                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox fx:id="commentContainer" spacing="10" />
+                                    </content>
+                                </ScrollPane>
+                                <Separator />
+                                <TextArea fx:id="commentInput" promptText="Write a comment..." prefHeight="60" />
+                                <Button text="Post Comment" maxWidth="Infinity" onAction="#handleAddComment" />
+                            </children>
+                        </VBox>
+                    </items>
+                </SplitPane>
             </children>
         </VBox>
     </center>

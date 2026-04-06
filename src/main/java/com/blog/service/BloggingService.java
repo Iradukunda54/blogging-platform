@@ -2,6 +2,8 @@ package com.blog.service;
 
 import com.blog.dao.PostDAO;
 import com.blog.dao.UserDAO;
+import com.blog.dao.CommentDAO;
+import com.blog.model.Comment;
 import com.blog.model.Post;
 import com.blog.model.User;
 
@@ -13,6 +15,7 @@ import java.util.stream.Collectors;
 public class BloggingService {
     private final PostDAO postDAO = new PostDAO();
     private final UserDAO userDAO = new UserDAO();
+    private final CommentDAO commentDAO = new CommentDAO();
 
     // In-memory cache
     private final Map<Integer, Post> postCache = new ConcurrentHashMap<>();
@@ -113,6 +116,36 @@ public class BloggingService {
         list.set(i + 1, list.get(high));
         list.set(high, temp);
         return i + 1;
+    }
+
+    /**
+     * Binary Search implementation for DSA project.
+     * Finds a post by ID in the cached list (requires sorted list by ID).
+     */
+    public Post binarySearchPost(int id) throws SQLException {
+        List<Post> posts = getAllPosts();
+        // Ensure sorted by ID for Binary Search
+        posts.sort(Comparator.comparingInt(Post::getPostId));
+        
+        int low = 0;
+        int high = posts.size() - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int midId = posts.get(mid).getPostId();
+            if (midId == id) return posts.get(mid);
+            if (midId < id) low = mid + 1;
+            else high = mid - 1;
+        }
+        return null;
+    }
+
+    // --- Comment Operations ---
+    public List<Comment> getComments(int postId) throws SQLException {
+        return commentDAO.getCommentsByPostId(postId);
+    }
+
+    public void addComment(Comment comment) throws SQLException {
+        commentDAO.addComment(comment);
     }
 
     // --- User Operations ---

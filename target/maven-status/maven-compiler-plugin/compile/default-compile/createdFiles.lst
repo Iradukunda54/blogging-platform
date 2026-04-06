@@ -9,3 +9,4 @@ com\blog\dao\UserDAO.class
 com\blog\model\Post.class
 com\blog\model\User.class
 com\blog\controller\MainController.class
+com\blog\dao\CommentDAO.class

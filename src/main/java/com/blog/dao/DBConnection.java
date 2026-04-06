@@ -2,6 +2,7 @@ package com.blog.dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 
@@ -9,7 +10,7 @@ public class DBConnection {
     // Update these credentials as per your PostgreSQL setup
     private static final String URL = "jdbc:postgresql://localhost:5432/blog_db";
     private static final String USER = "postgres";
-    private static final String PASSWORD = "your_password";
+    private static final String PASSWORD = "Kevine@123";
 
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASSWORD);
@@ -68,6 +69,13 @@ public class DBConnection {
             stmt.execute("CREATE INDEX IF NOT EXISTS idx_post_title ON Posts(title);");
             stmt.execute("CREATE INDEX IF NOT EXISTS idx_author_id ON Posts(author_id);");
             stmt.execute("CREATE INDEX IF NOT EXISTS idx_tag_name ON Tags(name);");
+
+            // Seed a default user if none exists to avoid Foreign Key errors
+            ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM Users");
+            if (rs.next() && rs.getInt(1) == 0) {
+                stmt.execute("INSERT INTO Users (username, email, password, role) VALUES ('admin', 'admin@blog.com', 'admin_pass', 'Admin')");
+                System.out.println("Default user 'admin' seeded into PostgreSQL.");
+            }
 
         } catch (SQLException e) {
             System.err.println("Database initialization failed: " + e.getMessage());
