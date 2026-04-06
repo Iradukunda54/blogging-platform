@@ -1,0 +1,11 @@
+com\blog\service\BloggingService.class
+com\blog\ui\Launcher.class
+com\blog\dao\PostDAO.class
+com\blog\ui\MainApp.class
+com\blog\dao\DBConnection.class
+com\blog\model\Comment.class
+com\blog\service\PerformanceBenchmark.class
+com\blog\dao\UserDAO.class
+com\blog\model\Post.class
+com\blog\model\User.class
+com\blog\controller\MainController.class

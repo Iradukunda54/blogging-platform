@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.blog.controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #1e1e1e; -fx-padding: 15;">
+            <children>
+                <Label styleClass="title-label" text="SmartBlog" />
+                <Region HBox.hgrow="ALWAYS" />
+                <TextField fx:id="searchField" promptText="Search posts..." prefWidth="250" />
+                <Button onAction="#handleSearch" text="Search" />
+                <Button onAction="#handleNewPost" text="New Post" style="-fx-background-color: #00adb5;" />
+            </children>
+        </HBox>
+    </top>
+    <left>
+        <VBox spacing="10.0" style="-fx-background-color: #121212; -fx-padding: 15;" prefWidth="200">
+            <children>
+                <Label text="Navigation" style="-fx-font-weight: bold; -fx-font-size: 16;" />
+                <Button text="All Posts" maxWidth="Infinity" onAction="#loadAllPosts" />
+                <Button text="My Posts" maxWidth="Infinity" />
+                <Button text="Tags" maxWidth="Infinity" />
+                <Separator />
+                <Label text="Stats" style="-fx-font-weight: bold;" />
+                <Label fx:id="statsLabel" text="Total Posts: 0" />
+                <Label fx:id="cacheStatusLabel" text="Cache: Ready" style="-fx-text-fill: #00adb5;" />
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10.0" style="-fx-padding: 20;">
+            <children>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Current Feed" style="-fx-font-size: 18; -fx-font-weight: bold;" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="Sort By:" />
+                    <ComboBox fx:id="sortComboBox" onAction="#handleSort" />
+                </HBox>
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="postContainer" spacing="15.0" style="-fx-background-color: transparent;" />
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
