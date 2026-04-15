@@ -1,6 +1,7 @@
 package com.blog.dao;
 
 import com.blog.model.Comment;
+import com.blog.database.DBConnection;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -46,5 +47,25 @@ public class CommentDAO {
             }
         }
         return comments;
+    }
+
+    public void deleteComment(int commentId) throws SQLException {
+        String sql = "DELETE FROM Comments WHERE comment_id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, commentId);
+            pstmt.executeUpdate();
+        }
+    }
+
+    public List<Integer> getPostIdsSortedByCommentCount() throws SQLException {
+        List<Integer> ids = new ArrayList<>();
+        String sql = "SELECT post_id, COUNT(comment_id) as count FROM Comments GROUP BY post_id ORDER BY count DESC";
+        try (Connection conn = DBConnection.getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) ids.add(rs.getInt("post_id"));
+        }
+        return ids;
     }
 }

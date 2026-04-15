@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.blog.controller.RegisterController"
+      style="-fx-background-color: #222831; -fx-padding: 40;">
+    
+    <Label text="Create New Account" style="-fx-font-size: 24; -fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+    
+    <VBox spacing="10">
+        <TextField fx:id="usernameField" promptText="Username" 
+                   style="-fx-background-color: #393e46; -fx-text-fill: white; -fx-padding: 10;"/>
+        <TextField fx:id="emailField" promptText="Email Address" 
+                   style="-fx-background-color: #393e46; -fx-text-fill: white; -fx-padding: 10;"/>
+        <PasswordField fx:id="passwordField" promptText="Password" 
+                       style="-fx-background-color: #393e46; -fx-text-fill: white; -fx-padding: 10;"/>
+        
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Role:" style="-fx-text-fill: #eeeeee;"/>
+            <ComboBox fx:id="roleComboBox" style="-fx-background-color: #393e46; -fx-text-fill: white;"/>
+        </HBox>
+    </VBox>
+    
+    <VBox spacing="10" alignment="CENTER">
+        <Button text="Register" onAction="#handleRegister" 
+                style="-fx-background-color: #00adb5; -fx-text-fill: #eeeeee; -fx-padding: 10 40; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Hyperlink text="Already have an account? Login" onAction="#handleBackToLogin" 
+                   style="-fx-text-fill: #888;"/>
+    </VBox>
+    
+    <Label fx:id="errorLabel" style="-fx-text-fill: #f05454; -fx-font-size: 12;"/>
+</VBox>

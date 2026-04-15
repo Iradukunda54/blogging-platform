@@ -1,6 +1,8 @@
 package com.blog.dao;
 
 import com.blog.model.User;
+import com.blog.database.DBConnection;
+import com.blog.util.PasswordHasher;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -14,7 +16,8 @@ public class UserDAO {
              PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setString(1, user.getUsername());
             pstmt.setString(2, user.getEmail());
-            pstmt.setString(3, user.getPassword());
+            // Hash password before saving
+            pstmt.setString(3, PasswordHasher.hashPassword(user.getPassword()));
             pstmt.setString(4, user.getRole());
             pstmt.setTimestamp(5, Timestamp.valueOf(LocalDateTime.now()));
             pstmt.executeUpdate();

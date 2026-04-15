@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.blog.controller.BloggerController"
+            style="-fx-background-color: #121212;">
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #1a1a2e; -fx-padding: 12 20;">
+            <Label text="Blogger Studio" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #00adb5;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search my posts..." prefWidth="200" onAction="#handleSearch"/>
+            <Button text="Search" onAction="#handleSearch"/>
+            <Separator orientation="VERTICAL"/>
+            <Button text="+ Create New Post" onAction="#handleNewPost" style="-fx-background-color:#00adb5; -fx-text-fill:white; -fx-font-weight:bold;"/>
+            <Button text="Logout" onAction="#handleLogout" style="-fx-background-color:#e94560; -fx-text-fill:white;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane side="TOP" tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: #121212;">
+            <tabs>
+                <!-- CONTENT MANAGEMENT TAB -->
+                <Tab text="My Content">
+                    <SplitPane dividerPositions="0.4" style="-fx-background-color:#121212;">
+                        <items>
+                            <!-- Post List -->
+                            <VBox spacing="10" style="-fx-padding: 10; -fx-background-color: #16213e;">
+                                <HBox spacing="5" alignment="CENTER_LEFT">
+                                    <Label text="My Posts" style="-fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <ComboBox fx:id="sortComboBox" onAction="#handleSort" prefWidth="120" promptText="Sort By"/>
+                                </HBox>
+                                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: transparent;">
+                                    <VBox fx:id="postContainer" spacing="10"/>
+                                </ScrollPane>
+                                <HBox spacing="5" alignment="CENTER">
+                                    <Button text="&lt;" onAction="#handlePrevPage"/>
+                                    <Label fx:id="pageLabel" text="Page 1" style="-fx-text-fill: #ccc;"/>
+                                    <Button text="&gt;" onAction="#handleNextPage"/>
+                                </HBox>
+                            </VBox>
+
+                            <!-- Detail & Management -->
+                            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: #1a1a2e;">
+                                <VBox fx:id="detailPanel" spacing="10" VBox.vgrow="ALWAYS">
+                                    <Label fx:id="detailTitle" text="Select a post" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #00adb5;" wrapText="true"/>
+                                    <Label fx:id="detailMeta" text="" style="-fx-text-fill: #888;"/>
+                                    <TextArea fx:id="detailContent" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-control-inner-background: #16213e; -fx-text-fill: #eee;"/>
+                                    
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Button text="Edit Post" onAction="#handleEditPost" style="-fx-background-color: #393e46; -fx-text-fill: white;"/>
+                                        <Button text="Delete Post" onAction="#handleDeletePost" style="-fx-background-color: #e94560; -fx-text-fill: white;"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label text="Tags:" style="-fx-text-fill: #888;"/>
+                                        <Label fx:id="tagsLabel" text="" style="-fx-text-fill: #00adb5;"/>
+                                        <Button text="+ Tag" onAction="#handleAddTag" style="-fx-background-color:#00adb5; -fx-text-fill:white; -fx-font-size:9; -fx-padding:2 5;"/>
+                                    </HBox>
+
+                                    <Separator style="-fx-opacity: 0.1;"/>
+                                    
+                                    <Label text="Comments Management" style="-fx-font-weight: bold; -fx-text-fill: #ccc;"/>
+                                    <ScrollPane fitToWidth="true" prefHeight="150" style="-fx-background-color: transparent; -fx-background: transparent;">
+                                        <VBox fx:id="commentContainer" spacing="5"/>
+                                    </ScrollPane>
+                                </VBox>
+                            </VBox>
+                        </items>
+                    </SplitPane>
+                </Tab>
+
+                <!-- ANALYTICS TAB -->
+                <Tab text="Analytics &amp; Performance">
+                    <VBox spacing="20" style="-fx-padding: 30; -fx-background-color: #121212;">
+                        <HBox spacing="20">
+                            <!-- Stats Cards -->
+                            <VBox spacing="10" prefWidth="250" style="-fx-background-color: #16213e; -fx-padding: 20; -fx-background-radius: 10;">
+                                <Label text="Engagement Overview" style="-fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+                                <Label fx:id="totalPostsLabel" text="Total Posts: 0" style="-fx-text-fill: white;"/>
+                                <Label fx:id="avgRatingLabel" text="Avg Rating: 0.0" style="-fx-text-fill: white;"/>
+                            </VBox>
+                            
+                            <VBox spacing="10" HBox.hgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-padding: 20; -fx-background-radius: 10;">
+                                <Label text="Database Optimization Metrics" style="-fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+                                <GridPane hgap="20" vgap="10">
+                                    <Label text="Cache Hit Rate:" style="-fx-text-fill: #888;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                    <Label fx:id="cacheHitLabel" text="100%" style="-fx-text-fill: #4ecca3;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                    
+                                    <Label text="Search Index Benefit:" style="-fx-text-fill: #888;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                    <Label fx:id="indexBenefitLabel" text="0.0 ms saved" style="-fx-text-fill: #4ecca3;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                </GridPane>
+                                <Button text="Run Optimization Benchmark" onAction="#handleBenchmark" style="-fx-background-color: #00adb5; -fx-text-fill: white;"/>
+                            </VBox>
+                        </HBox>
+
+                        <VBox spacing="10" VBox.vgrow="ALWAYS" style="-fx-background-color: #16213e; -fx-padding: 20; -fx-background-radius: 10;">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Performance Report" style="-fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="Export Report (.md)" onAction="#handleExportReport" style="-fx-background-color: #393e46; -fx-text-fill: white;"/>
+                            </HBox>
+                            <TextArea fx:id="performanceReportArea" editable="false" style="-fx-control-inner-background: #1a1a2e; -fx-text-fill: #ccc; -fx-font-family: 'Courier New';"/>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

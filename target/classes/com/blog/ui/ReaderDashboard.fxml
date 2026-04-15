@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.blog.controller.ReaderController"
+            style="-fx-background-color: #121212;">
+    <!-- TOP BAR -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color: #1a1a2e; -fx-padding: 12 20;">
+            <Label text="SmartBlog" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #00adb5;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Search posts..." prefWidth="250" onAction="#handleSearch"/>
+            <ComboBox fx:id="searchTypeBox" prefWidth="120"/>
+            <Button text="Search" onAction="#handleSearch"/>
+            <Separator orientation="VERTICAL"/>
+            <Button text="Logout" onAction="#handleLogout" style="-fx-background-color:#e94560; -fx-text-fill:white;"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #16213e; -fx-padding: 15;" prefWidth="200">
+            <Label text="Explore" style="-fx-text-fill: #00adb5; -fx-font-weight: bold;"/>
+            <Button text="All Posts" onAction="#loadAllPosts" maxWidth="Infinity"/>
+            <Separator style="-fx-opacity: 0.1;"/>
+            
+            <Label text="Sort By" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+            <ComboBox fx:id="sortComboBox" onAction="#handleSort" maxWidth="Infinity"/>
+            
+            <Label text="Filter by Tag" style="-fx-text-fill: #888; -fx-font-size: 11;"/>
+            <ComboBox fx:id="tagFilterBox" onAction="#handleTagFilter" maxWidth="Infinity"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="5" style="-fx-background-color: #1a1a2e; -fx-padding: 10; -fx-background-radius: 5;">
+                <Label text="Did you know?" style="-fx-text-fill: #00adb5; -fx-font-size: 10;"/>
+                <Label text="Indexing speeds up searches by 10x!" wrapText="true" style="-fx-text-fill: #ccc; -fx-font-size: 9;"/>
+            </VBox>
+        </VBox>
+    </left>
+
+    <center>
+        <SplitPane dividerPositions="0.6" style="-fx-background-color:#121212;">
+            <items>
+                <!-- Post Feed -->
+                <VBox spacing="10" style="-fx-padding: 15;">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label fx:id="feedStatusLabel" text="Latest Stories" style="-fx-text-fill: #ccc; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="perfLabel" text="Fetched in 0 ms" style="-fx-text-fill: #555; -fx-font-size: 10;"/>
+                    </HBox>
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-width: 0;">
+                        <VBox fx:id="postContainer" spacing="15"/>
+                    </ScrollPane>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="Prev" onAction="#handlePrevPage"/>
+                        <Label fx:id="pageLabel" text="Page 1" style="-fx-text-fill: #888;"/>
+                        <Button text="Next" onAction="#handleNextPage"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Post Detail Area -->
+                <VBox spacing="0" style="-fx-background-color: #16213e;">
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent; -fx-background: transparent; -fx-border-width: 0;">
+                        <VBox spacing="15" style="-fx-padding: 20;">
+                            <Label fx:id="detailTitle" text="Select a story to read" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #00adb5;" wrapText="true"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label fx:id="detailMeta" text="" style="-fx-text-fill: #888;"/>
+                                <Label text="Tags:" style="-fx-text-fill: #555; -fx-font-size: 11;"/>
+                                <Label fx:id="tagsLabel" text="" style="-fx-text-fill: #00adb5; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="avgRatingLabel" text="" style="-fx-text-fill: #f5c518; -fx-font-weight: bold;"/>
+                            </HBox>
+                            <TextArea fx:id="detailContent" editable="false" wrapText="true" minHeight="200" style="-fx-control-inner-background: #16213e; -fx-text-fill: #eee; -fx-border-width: 0;"/>
+                            
+                            <Separator style="-fx-opacity: 0.1;"/>
+                            
+                            <!-- Interaction: Comments &amp; Reviews -->
+                            <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-tab-min-height: 30;">
+                                <tabs>
+                                    <Tab text="Comments">
+                                        <VBox spacing="10" style="-fx-padding: 10 0;">
+                                            <VBox fx:id="commentContainer" spacing="8"/>
+                                            <HBox spacing="10">
+                                                <TextField fx:id="commentInput" promptText="Add a comment..." HBox.hgrow="ALWAYS" style="-fx-background-color: #1a1a2e; -fx-text-fill: white;"/>
+                                                <Button text="Post" onAction="#handleAddComment" style="-fx-background-color: #00adb5; -fx-text-fill: white;"/>
+                                            </HBox>
+                                        </VBox>
+                                    </Tab>
+                                    <Tab text="Review &amp; Rate">
+                                        <VBox spacing="10" style="-fx-padding: 10 0;">
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="Your Rating:" style="-fx-text-fill: #ccc;"/>
+                                                <ComboBox fx:id="ratingBox" prefWidth="80"/>
+                                                <Button text="Submit Review" onAction="#handleAddReview" style="-fx-background-color: #00adb5; -fx-text-fill: white;"/>
+                                            </HBox>
+                                            <VBox fx:id="reviewContainer" spacing="5" prefHeight="100"/>
+                                        </VBox>
+                                    </Tab>
+                                </tabs>
+                            </TabPane>
+                        </VBox>
+                    </ScrollPane>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

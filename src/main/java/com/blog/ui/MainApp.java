@@ -1,6 +1,6 @@
 package com.blog.ui;
 
-import com.blog.dao.DBConnection;
+import com.blog.database.DBConnection;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -13,11 +13,11 @@ public class MainApp extends Application {
         // Initialize Database
         DBConnection.initializeDatabase();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(MainApp.class.getResource("MainView.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 900, 600);
+        FXMLLoader fxmlLoader = new FXMLLoader(MainApp.class.getResource("LoginView.fxml"));
+        Scene scene = new Scene(fxmlLoader.load(), 500, 450);
         scene.getStylesheets().add(MainApp.class.getResource("style.css").toExternalForm());
         
-        stage.setTitle("Smart Blogging Platform - Database fundamentals Project");
+        stage.setTitle("SmartBlog - Login");
         stage.setScene(scene);
         stage.show();
     }

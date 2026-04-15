@@ -1,6 +1,7 @@
 package com.blog.dao;
 
 import com.blog.model.Post;
+import com.blog.database.DBConnection;
 import java.sql.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -36,6 +37,21 @@ public class PostDAO {
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 posts.add(mapResultSetToPost(rs));
+            }
+        }
+        return posts;
+    }
+
+    public List<Post> getPostsByAuthor(int authorId) throws SQLException {
+        List<Post> posts = new ArrayList<>();
+        String sql = "SELECT p.*, u.username FROM Posts p JOIN Users u ON p.author_id = u.user_id WHERE p.author_id = ? ORDER BY p.created_at DESC";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, authorId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    posts.add(mapResultSetToPost(rs));
+                }
             }
         }
         return posts;
@@ -79,15 +95,26 @@ public class PostDAO {
 
     public List<Post> searchPosts(String query) throws SQLException {
         List<Post> posts = new ArrayList<>();
-        String sql = "SELECT p.*, u.username FROM Posts p JOIN Users u ON p.author_id = u.user_id WHERE p.title LIKE ? OR p.content LIKE ? COLLATE NOCASE";
+        String sql = "SELECT p.*, u.username FROM Posts p JOIN Users u ON p.author_id = u.user_id WHERE p.title ILIKE ? OR p.content ILIKE ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, "%" + query + "%");
             pstmt.setString(2, "%" + query + "%");
             try (ResultSet rs = pstmt.executeQuery()) {
-                while (rs.next()) {
-                    posts.add(mapResultSetToPost(rs));
-                }
+                while (rs.next()) posts.add(mapResultSetToPost(rs));
+            }
+        }
+        return posts;
+    }
+
+    public List<Post> searchByAuthor(String authorName) throws SQLException {
+        List<Post> posts = new ArrayList<>();
+        String sql = "SELECT p.*, u.username FROM Posts p JOIN Users u ON p.author_id = u.user_id WHERE u.username ILIKE ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, "%" + authorName + "%");
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) posts.add(mapResultSetToPost(rs));
             }
         }
         return posts;
